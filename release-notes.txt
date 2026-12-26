@@ -1,0 +1,28 @@
+Chessmaster 1.0.0
+=================
+Initial release
+
+Highlights
+----------
+- Play a local two-player game in an ASCII terminal with coordinate moves
+  such as e2e4 and legal-move lists for individual squares.
+- The engine validates turns and king safety and supports captures, castling,
+  en passant, all four promotion choices, checkmate, and stalemate.
+- Undo restores the entire previous position, including special-move rights
+  and draw history. Players can also resign or start a new game.
+- Claim draws for threefold repetition or the 50-move rule. The game draws
+  automatically for fivefold repetition, the 75-move rule, or recognized
+  insufficient-material positions.
+
+Build
+-----
+- Requires Go 1.25.4 or later. Run `make build` to build `bin/chessmaster`
+  with the version from `version.properties`.
+- Run `./bin/chessmaster --version` to check the embedded release version.
+
+Known limitations
+-----------------
+- Games run in memory on one terminal. There is no save/load, network play,
+  AI opponent, game clock, or HTTP API.
+- Dead-position detection covers common insufficient-material cases, not
+  every position from which checkmate is impossible.
